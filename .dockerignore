@@ -1,0 +1,16 @@
+.git
+.gitignore
+
+.idea
+.vscode
+
+vendor
+
+var/cache
+var/logs
+
+node_modules
+
+coverage
+
+docker/mysql
