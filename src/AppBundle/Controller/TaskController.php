@@ -24,11 +24,17 @@ class TaskController extends Controller
     public function createAction(Request $request)
     {
         $task = new Task();
+
+        $task->setUser($this->getUser());
+
         $form = $this->createForm(TaskType::class, $task);
 
         $form->handleRequest($request);
 
         if ($form->isValid()) {
+
+            $task->setUser($this->getUser());
+
             $em = $this->getDoctrine()->getManager();
 
             $em->persist($task);
